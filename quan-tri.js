@@ -1,5 +1,5 @@
 /* Trang chỉ để xem. Ai mở được là do luật Firestore quyết định, không phải do trang này. */
-import {connect} from './cloud.js?v=2';
+import {connect} from './cloud.js?v=3';
 const $=i=>document.getElementById(i),m=$('m'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const has=typeof firebaseConfig!=='undefined'&&firebaseConfig.projectId,TOTAL=TOPICS.reduce((a,t)=>a+t.words.trim().split('\n').length,0);
 const ago=n=>LUU.day(Date.now()-n*864e5),dm=k=>`${+String(k).slice(6)}/${+String(k).slice(4,6)}`,mins=s=>Math.round(s/60);

@@ -37,7 +37,7 @@ function merge(a,b){
  for(const k in b.ng)if(!a.ng[k]||parseInt(b.ng[k])>parseInt(a.ng[k]))a.ng[k]=b.ng[k];
  if(b.st>a.st)for(const k of['name','n','b','lvl','snd','col','st'])a[k]=typeof b[k]==='object'?{...b[k]}:b[k];
  a.ev=Math.max(a.ev,b.ev);
- for(const k in b.w)if(!a.w[k]||b.w[k].t>a.w[k].t)a.w[k]={...b.w[k],miss:[...b.w[k].miss]};
+ for(const k in b.w){const o=a.w[k],n=b.w[k];if(!o||n.t>o.t)a.w[k]={...n,miss:[...n.miss]};if(o&&!a.w[k].due)a.w[k].due=Math.max(o.due,n.due)}/* due > 0 nghĩa là từng tự viết được: không để mất khi gộp */
  for(const k in b.xcu)a.xcu[k]=Math.max(a.xcu[k]||0,b.xcu[k]);
  for(const t of b.cu){const i=a.cu.findIndex(x=>x.id===t.id);if(i<0)a.cu.push(t);else if(t.t>a.cu[i].t)a.cu[i]=t}
  a.cu=a.cu.filter(t=>!(a.xcu[t.id]>=t.t)).sort((x,y)=>x.id<y.id?-1:1);return a}
